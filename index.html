@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///Users/emojie_store/Downloads/sofa-landing_2.html -->
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DivanArt — Дивани на замовлення у Львові</title>
+<link href="./index_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0d0b;
+    --bg2: #161411;
+    --bg3: #1e1b17;
+    --gold: #c9a96e;
+    --gold-light: #e2c99a;
+    --text: #f0ebe3;
+    --muted: #8a8078;
+    --border: rgba(201,169,110,0.15);
+    --red: #d44030;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5vw;
+    background: linear-gradient(to bottom, rgba(14,13,11,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.05em;
+  }
+  .logo span { color: var(--text); font-weight: 400; }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    color: var(--muted); text-decoration: none; font-size: 0.85rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--red); color: #fff !important;
+    padding: 0.5rem 1.3rem; border-radius: 2px;
+    font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: #bf3728; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 0 5vw;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(105deg, rgba(14,13,11,0.92) 40%, rgba(14,13,11,0.5) 100%),
+      url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1800&q=80') center/cover no-repeat;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+  .eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p {
+    font-size: 1.1rem; color: rgba(240,235,227,0.75);
+    max-width: 520px; margin-bottom: 2.4rem; line-height: 1.75;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--red); color: #fff;
+    padding: 1rem 2.2rem; font-size: 0.9rem;
+    font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 2px; transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: #bf3728; transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid var(--gold); color: var(--gold);
+    padding: 1rem 2.2rem; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 2px; margin-left: 1rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--gold); color: var(--bg); }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted); font-size: 0.75rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  }
+  .scroll-hint::after {
+    content: ''; display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: linedown 1.6s ease-in-out infinite;
+  }
+  @keyframes linedown {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--gold); margin: 1.5rem 0 2.5rem;
+  }
+
+  /* STATS STRIP */
+  .stats {
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 5vw;
+    display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted); margin-top: 0.5rem;
+  }
+
+  /* SERVICES */
+  .services { background: var(--bg2); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .services-grid .service-card:first-child {
+    grid-column: span 2;
+  }
+  .service-card {
+    position: relative; overflow: hidden;
+    border-radius: 6px; min-height: 380px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    cursor: pointer;
+    border: 1px solid var(--border);
+  }
+  .service-card-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform 0.6s ease, filter 0.4s;
+    filter: brightness(0.45);
+  }
+  .service-card:hover .service-card-bg {
+    transform: scale(1.06);
+    filter: brightness(0.3);
+  }
+  .service-card-body {
+    position: relative; z-index: 1;
+    padding: 2rem;
+    background: linear-gradient(to top, rgba(14,13,11,0.97) 0%, rgba(14,13,11,0.6) 60%, transparent 100%);
+    transition: padding 0.3s;
+  }
+  .service-tag {
+    display: inline-block;
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(201,169,110,0.4);
+    padding: 0.25rem 0.7rem; border-radius: 2px;
+    margin-bottom: 0.75rem;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--text); margin-bottom: 0.6rem; line-height: 1.25;
+  }
+  .service-card p {
+    font-size: 0.85rem; color: rgba(240,235,227,0.65);
+    line-height: 1.65; margin-bottom: 1.2rem;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s;
+    opacity: 0;
+  }
+  .service-card:hover p { max-height: 100px; opacity: 1; }
+  .service-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 0.8rem;
+  }
+  .service-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold-light);
+    font-weight: 700;
+  }
+  .service-price span {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem; font-weight: 400;
+    color: var(--muted); margin-left: 4px;
+  }
+  .service-btn {
+    display: inline-block; text-decoration: none;
+    background: var(--red); color: #fff;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.55rem 1.2rem; border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    border: none; cursor: pointer;
+  }
+  .service-btn:hover { background: #bf3728; transform: translateY(-1px); }
+  @media (max-width: 900px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .services-grid .service-card:first-child { grid-column: span 1; }
+    .service-card { min-height: 300px; }
+    .service-card p { max-height: 100px; opacity: 1; }
+  }
+
+  /* PROCESS */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem; margin-top: 3rem;
+    position: relative;
+  }
+  .step { position: relative; padding-top: 1rem; }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900;
+    color: rgba(201,169,110,0.12); line-height: 1;
+    position: absolute; top: 0; left: 0;
+  }
+  .step-content { padding-top: 2rem; padding-left: 0.5rem; }
+  .step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.85rem; color: var(--muted); }
+  .step-line {
+    display: block; width: 24px; height: 2px;
+    background: var(--gold); margin-bottom: 1rem;
+  }
+
+  /* GALLERY */
+  .gallery { background: var(--bg2); }
+
+  .gallery-filters {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin: 2rem 0 2rem;
+  }
+  .gf-btn {
+    padding: 0.5rem 1.3rem; border-radius: 20px;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px solid var(--border); color: var(--muted);
+    background: transparent; cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+  }
+  .gf-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .gf-btn.active {
+    background: var(--gold); border-color: var(--gold);
+    color: var(--bg); font-weight: 600;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .gallery-item {
+    overflow: hidden; border-radius: 4px;
+    position: relative; cursor: pointer;
+    border: 1px solid var(--border);
+    transition: opacity 0.35s, transform 0.35s;
+  }
+  .gallery-item.hidden {
+    opacity: 0; pointer-events: none;
+    transform: scale(0.95);
+    position: absolute; visibility: hidden;
+  }
+  .gallery-item.wide { grid-column: span 2; }
+  .gallery-item img {
+    width: 100%; height: 280px; object-fit: cover;
+    transition: transform 0.5s ease, filter 0.3s;
+    filter: brightness(0.85);
+    display: block;
+  }
+  .gallery-item.wide img { height: 360px; }
+  .gallery-item:hover img { transform: scale(1.04); filter: brightness(1); }
+  .gallery-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(14,13,11,0.9), transparent);
+    padding: 1.5rem 1.2rem 1rem;
+    display: flex; align-items: flex-end; justify-content: space-between;
+  }
+  .gallery-caption-text {
+    font-size: 0.8rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold-light);
+  }
+  .gallery-caption-tag {
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(201,169,110,0.2); border: 1px solid rgba(201,169,110,0.3);
+    color: var(--gold); padding: 0.2rem 0.6rem; border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* ABOUT */
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-text p {
+    color: rgba(240,235,227,0.7); line-height: 1.85;
+    margin-bottom: 1.2rem; font-size: 0.95rem;
+  }
+  .about-image {
+    position: relative;
+  }
+  .about-image img {
+    width: 100%; border-radius: 2px;
+    filter: brightness(0.8);
+    border: 1px solid var(--border);
+  }
+  .about-image::before {
+    content: ''; position: absolute;
+    top: -16px; left: -16px; right: 16px; bottom: 16px;
+    border: 1px solid var(--gold); z-index: -1;
+    border-radius: 2px;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center; padding: 6rem 5vw;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+  }
+  .cta-section p {
+    color: var(--muted); max-width: 500px;
+    margin: 0 auto 2.5rem; font-size: 1rem;
+  }
+
+  /* CONTACT FORM - redesigned */
+  .contact {
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+  }
+  .contact-hero {
+    position: relative;
+    min-height: 320px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 5rem 5vw 4rem;
+  }
+  .contact-hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(14,13,11,0.6), rgba(14,13,11,0.97)),
+      url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=80') center/cover no-repeat;
+  }
+  .contact-hero-content { position: relative; z-index: 1; }
+  .contact-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+    margin-bottom: 0.8rem;
+  }
+  .contact-hero h2 em { color: var(--gold); font-style: normal; }
+  .contact-hero p { color: var(--muted); font-size: 1rem; max-width: 480px; margin: 0 auto; }
+
+  .contact-body {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 0;
+    position: relative; z-index: 1;
+  }
+
+  /* left info panel */
+  .contact-panel {
+    background: var(--bg3);
+    border-right: 1px solid var(--border);
+    padding: 3.5rem 3rem;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .contact-panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold-light);
+    margin-bottom: 2rem;
+  }
+  .cinfo-block {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .cinfo-block:last-of-type { border-bottom: none; }
+  .cinfo-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(201,169,110,0.1);
+    border: 1px solid rgba(201,169,110,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .cinfo-text h4 {
+    font-size: 0.68rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem;
+  }
+  .cinfo-text p { font-size: 0.9rem; line-height: 1.5; }
+  .cinfo-text a { color: var(--text); text-decoration: none; }
+  .cinfo-text a:hover { color: var(--gold); }
+
+  .social-row {
+    display: flex; gap: 0.8rem; margin-top: 2rem;
+  }
+  .social-btn {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .social-btn:hover { border-color: var(--gold); background: rgba(201,169,110,0.1); }
+
+  .contact-guarantee {
+    margin-top: 2rem;
+    background: rgba(201,169,110,0.07);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 4px; padding: 1.2rem 1.4rem;
+  }
+  .contact-guarantee p {
+    font-size: 0.8rem; color: var(--muted); line-height: 1.6;
+  }
+  .contact-guarantee strong { color: var(--gold-light); }
+
+  /* right form panel */
+  .contact-form-wrap {
+    background: var(--bg2);
+    padding: 3.5rem 3.5rem;
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 0.4rem;
+  }
+  .form-subtitle { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
+
+  .form-group { margin-bottom: 1.1rem; position: relative; }
+  .form-group label {
+    display: block; font-size: 0.7rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.45rem;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: var(--bg3);
+    border: 1px solid var(--border); color: var(--text);
+    padding: 0.9rem 1rem; font-family: 'Inter', sans-serif;
+    font-size: 0.95rem; border-radius: 3px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    outline: none; appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,169,110,0.08);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .service-chips {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 1.1rem;
+  }
+  .chip {
+    padding: 0.45rem 1rem; font-size: 0.78rem;
+    border: 1px solid var(--border); border-radius: 20px;
+    cursor: pointer; transition: all 0.2s; color: var(--muted);
+    background: transparent; font-family: 'Inter', sans-serif;
+  }
+  .chip:hover { border-color: var(--gold); color: var(--gold); }
+  .chip.active { background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight: 600; }
+
+  .chip-label {
+    font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.5rem; display: block;
+  }
+
+  .form-submit {
+    width: 100%; background: var(--red); color: #fff;
+    border: none; cursor: pointer;
+    padding: 1.1rem; font-size: 0.9rem;
+    font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; border-radius: 3px;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  }
+  .form-submit:hover { background: #bf3728; transform: translateY(-2px); }
+  .form-submit:active { transform: translateY(0); }
+  .form-note {
+    font-size: 0.72rem; color: var(--muted);
+    text-align: center; margin-top: 0.8rem; line-height: 1.5;
+  }
+
+  @media (max-width: 860px) {
+    .contact-body { grid-template-columns: 1fr; }
+    .contact-panel { border-right: none; border-bottom: 1px solid var(--border); padding: 2.5rem 5vw; }
+    .contact-form-wrap { padding: 2.5rem 5vw; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg); border-top: 1px solid var(--border);
+    padding: 2rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo { font-size: 1.1rem; }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:first-child { grid-column: span 1; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; }
+    .about-image { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .btn-outline { display: none; }
+  }
+
+  /* REVIEWS */
+  .reviews { background: var(--bg); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .review-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .review-card:hover {
+    border-color: rgba(201,169,110,0.4);
+    transform: translateY(-4px);
+  }
+  .review-quote {
+    font-size: 3rem; line-height: 1;
+    color: var(--gold); opacity: 0.3;
+    font-family: 'Playfair Display', serif;
+    position: absolute; top: 1rem; right: 1.5rem;
+  }
+  .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .review-text {
+    font-size: 0.93rem; color: rgba(240,235,227,0.8);
+    line-height: 1.75; margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+  .review-author { display: flex; align-items: center; gap: 0.8rem; }
+  .review-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--gold); color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem;
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+  .review-name { font-size: 0.9rem; font-weight: 600; }
+  .review-meta { font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
+
+  /* FLOATING DISCOUNT BOXES */
+  .floating-discounts {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+  }
+  .discount-box {
+    position: absolute;
+    pointer-events: auto;
+    cursor: pointer;
+    background: var(--red);
+    color: #fff;
+    border-radius: 4px;
+    padding: 0.7rem 1.1rem;
+    box-shadow: 0 8px 32px rgba(212,64,48,0.45);
+    display: flex; flex-direction: column; align-items: center;
+    min-width: 110px;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+    user-select: none;
+  }
+  .discount-box:hover {
+    transform: scale(1.08) !important;
+    box-shadow: 0 12px 40px rgba(212,64,48,0.65);
+  }
+  .discount-box .d-pct {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900; line-height: 1;
+  }
+  .discount-box .d-label {
+    font-size: 0.6rem; letter-spacing: 0.12em;
+    text-transform: uppercase; opacity: 0.85; margin-top: 2px;
+  }
+  .discount-box .d-sub {
+    font-size: 0.62rem; opacity: 0.7; margin-top: 3px;
+    text-align: center; line-height: 1.3;
+  }
+  .discount-box .d-close {
+    position: absolute; top: 4px; right: 7px;
+    font-size: 0.7rem; opacity: 0.6; cursor: pointer;
+    pointer-events: auto;
+  }
+  .discount-box .d-close:hover { opacity: 1; }
+
+  /* gold variant */
+  .discount-box.gold {
+    background: linear-gradient(135deg, #a07830, #c9a96e);
+    box-shadow: 0 8px 32px rgba(201,169,110,0.35);
+    color: #0e0d0b;
+  }
+  .discount-box.gold .d-label { opacity: 0.7; }
+
+  @keyframes floatA {
+    0%   { transform: translate(0, 0) rotate(-2deg); }
+    25%  { transform: translate(12px, -18px) rotate(1deg); }
+    50%  { transform: translate(-8px, -30px) rotate(-1deg); }
+    75%  { transform: translate(6px, -14px) rotate(2deg); }
+    100% { transform: translate(0, 0) rotate(-2deg); }
+  }
+  @keyframes floatB {
+    0%   { transform: translate(0, 0) rotate(1deg); }
+    33%  { transform: translate(-14px, -22px) rotate(-2deg); }
+    66%  { transform: translate(10px, -10px) rotate(1.5deg); }
+    100% { transform: translate(0, 0) rotate(1deg); }
+  }
+  @keyframes floatC {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    20%  { transform: translate(8px, -25px) rotate(-1.5deg); }
+    60%  { transform: translate(-12px, -15px) rotate(2deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.4) translateY(30px); }
+    70%  { transform: scale(1.08) translateY(-4px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Divan<span>Art</span></div>
+  <ul>
+    <li><a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#services">Послуги</a></li>
+    <li><a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#process">Процес</a></li>
+    <li><a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#gallery">Галерея</a></li>
+    <li><a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#about">Про нас</a></li>
+    <li><a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#contact" class="nav-cta">Замовити</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="eyebrow">✦ Меблі на замовлення · Львів</p>
+    <h1>Дивани, що<br><em>живуть</em> разом<br>з вами</h1>
+    <p>Виготовляємо м'які меблі на замовлення — від ескізу до монтажу у вас вдома. Індивідуальний підхід, власне виробництво, 5 років гарантії.</p>
+    <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#contact" class="btn-primary">Отримати консультацію</a>
+    <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#gallery" class="btn-outline">Переглянути роботи</a>
+  </div>
+  <div class="scroll-hint">Гортай</div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">12</div>
+    <div class="stat-label">Років на ринку</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3 400+</div>
+    <div class="stat-label">Виготовлено диванів</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5</div>
+    <div class="stat-label">Років гарантії</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Салони у Львові</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">98%</div>
+    <div class="stat-label">Задоволених клієнтів</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <span class="section-label">Що ми робимо</span>
+  <h2 class="section-title">Каталог послуг</h2>
+  <div class="divider"></div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-card-bg" style="background-image:url(&#39;https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&amp;q=80&#39;)"></div>
+      <div class="service-card-body">
+        <span class="service-tag">Хіт продажів</span>
+        <h3>Дивани на замовлення</h3>
+        <p>Прямі, кутові, модульні — будь-яка форма та розмір під ваш простір. Понад 200 варіантів тканин та фурнітури.</p>
+        <div class="service-card-footer">
+          <div class="service-price">від 12 000 грн<span>/ виріб</span></div>
+          <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#contact" class="service-btn">Замовити →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-card-bg" style="background-image:url(&#39;https://images.unsplash.com/photo-1567016432779-094069958ea5?w=800&amp;q=80&#39;)"></div>
+      <div class="service-card-body">
+        <span class="service-tag">Популярне</span>
+        <h3>Крісла та пуфи</h3>
+        <p>Акцент або доповнення до дивану — розробляємо з нуля під ваш інтер'єр.</p>
+        <div class="service-card-footer">
+          <div class="service-price">від 4 500 грн<span>/ виріб</span></div>
+          <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#contact" class="service-btn">Замовити →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-card-bg" style="background-image:url(&#39;https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&amp;q=80&#39;)"></div>
+      <div class="service-card-body">
+        <span class="service-tag">Економія до 60%</span>
+        <h3>Перетяжка та реставрація</h3>
+        <p>Новий поролон, нова тканина, відновлений каркас — як нові меблі вдвічі дешевше.</p>
+        <div class="service-card-footer">
+          <div class="service-price">від 2 800 грн<span>/ виріб</span></div>
+          <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#contact" class="service-btn">Замовити →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-card-bg" style="background-image:url(&#39;https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&amp;q=80&#39;)"></div>
+      <div class="service-card-body">
+        <span class="service-tag">Безкоштовно</span>
+        <h3>Дизайн-консультація</h3>
+        <p>Виїзд дизайнера додому — підберемо колір, форму і тканину під ваш інтер'єр безплатно.</p>
+        <div class="service-card-footer">
+          <div class="service-price">Безкоштовно</div>
+          <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#contact" class="service-btn">Записатись →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-card-bg" style="background-image:url(&#39;https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&amp;q=80&#39;)"></div>
+      <div class="service-card-body">
+        <span class="service-tag">Включено</span>
+        <h3>Доставка та монтаж</h3>
+        <p>Доставка по Львову та області, підйом і збірка включені у вартість замовлення.</p>
+        <div class="service-card-footer">
+          <div class="service-price">Включено у ціну</div>
+          <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#contact" class="service-btn">Дізнатись більше →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-card-bg" style="background-image:url(&#39;https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=800&amp;q=80&#39;)"></div>
+      <div class="service-card-body">
+        <span class="service-tag">Новинка</span>
+        <h3>Ліжка та банкетки</h3>
+        <p>М'які ліжка з узголів'ям, банкетки, лавки — корпусні елементи під замовлення.</p>
+        <div class="service-card-footer">
+          <div class="service-price">від 8 000 грн<span>/ виріб</span></div>
+          <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#contact" class="service-btn">Замовити →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <span class="section-label">Як це працює</span>
+  <h2 class="section-title">Повний цикл виготовлення</h2>
+  <div class="divider"></div>
+  <p style="color:var(--muted); max-width:560px;">Від першого дзвінка до монтажу — ми супроводжуємо вас на кожному кроці, щоб результат перевершив очікування.</p>
+  <div class="process-steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div class="step-content">
+        <span class="step-line"></span>
+        <h3>Дзвінок або заявка</h3>
+        <p>Залишіть контакт — ми зв'яжемось протягом 30 хвилин і уточнимо деталі.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <div class="step-content">
+        <span class="step-line"></span>
+        <h3>Консультація та прорахунок</h3>
+        <p>Виїзд дизайнера, підбір матеріалів, розробка ескізу та фінальна ціна.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <div class="step-content">
+        <span class="step-line"></span>
+        <h3>Виготовлення замовлення</h3>
+        <p>Власне виробництво у Львові. Контроль якості на кожному етапі пошиття.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">04</span>
+      <div class="step-content">
+        <span class="step-line"></span>
+        <h3>Доставка та монтаж</h3>
+        <p>Акуратно доставимо та встановимо — вам залишається насолоджуватись результатом.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <span class="section-label">Реалізовані</span>
+  <h2 class="section-title">Наші роботи</h2>
+  <div class="divider"></div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="./index_files/photo-1586023492125-27b2c045efd7" alt="Кутовий диван">
+      <div class="gallery-caption">Кутовий диван · Велюр</div>
+    </div>
+    <div class="gallery-item">
+      <img src="./index_files/photo-1567016432779-094069958ea5" alt="Крісло">
+      <div class="gallery-caption">Крісло · Шкіра</div>
+    </div>
+    <div class="gallery-item">
+      <img src="./index_files/photo-1555041469-a586c61ea9bc" alt="Прямий диван">
+      <div class="gallery-caption">Прямий диван · Рогожка</div>
+    </div>
+    <div class="gallery-item">
+      <img src="./index_files/photo-1631679706909-1844bbd07221" alt="Модульний диван">
+      <div class="gallery-caption">Модульний · Мікрофібра</div>
+    </div>
+    <div class="gallery-item">
+      <img src="./index_files/photo-1616137148650-4aa24b1bdcd9" alt="Банкетка">
+      <div class="gallery-caption">Банкетка · Замша</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <span class="section-label">Про компанію</span>
+      <h2 class="section-title">Не просто меблева компанія</h2>
+      <div class="divider"></div>
+      <p>Ми — команда майстрів з Львова, що вже 12 років виготовляє м'які меблі з душею. Кожен диван — це індивідуальний проєкт, де клієнт бере участь у кожному рішенні.</p>
+      <p>Власне виробництво у Львові дозволяє контролювати якість від каркасу до останнього шва. Використовуємо лише сертифіковані матеріали від перевірених постачальників.</p>
+      <p>Ми не будемо розповідати про якість — наші меблі зроблять це краще від нас. Приходьте й самі переконайтесь у наших шоурумах.</p>
+      <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#contact" class="btn-primary" style="margin-top:1rem;">Замовити консультацію</a>
+    </div>
+    <div class="about-image">
+      <img src="./index_files/photo-1524758631624-e2822e304c36" alt="Майстерня DivanArt">
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING DISCOUNT BOXES -->
+<div class="floating-discounts" id="floatingDiscounts"><div class="discount-box" style="top: 18%; left: 2%; animation: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0s 1 normal both running popIn, 6s ease-in-out 0.6s infinite normal none running floatA;">
+      <span class="d-close" title="закрити">✕</span>
+      <div class="d-pct">-15%</div>
+      <div class="d-label">На перше замовлення</div>
+      <div class="d-sub">Залиште заявку сьогодні</div>
+    </div><div class="discount-box gold" style="top: 55%; right: 2%; animation: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s 1 normal both running popIn, 7s ease-in-out 1s infinite normal none running floatB;">
+      <span class="d-close" title="закрити">✕</span>
+      <div class="d-pct">-20%</div>
+      <div class="d-label">Реставрація</div>
+      <div class="d-sub">Тільки цього місяця</div>
+    </div><div class="discount-box" style="top: 30%; right: 2%; animation: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s 1 normal both running popIn, 8s ease-in-out 1.4s infinite normal none running floatC;">
+      <span class="d-close" title="закрити">✕</span>
+      <div class="d-pct">-10%</div>
+      <div class="d-label">Безкоштовний виїзд</div>
+      <div class="d-sub">Дизайнер + прорахунок</div>
+    </div><div class="discount-box gold" style="top: 70%; left: 2%; animation: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s 1 normal both running popIn, 9s ease-in-out 1.8s infinite normal none running floatA;">
+      <span class="d-close" title="закрити">✕</span>
+      <div class="d-pct">-25%</div>
+      <div class="d-label">Комплект меблів</div>
+      <div class="d-sub">2 і більше виробів</div>
+    </div></div>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <span class="section-label">Що кажуть клієнти</span>
+  <h2 class="section-title">Відгуки</h2>
+  <div class="divider"></div>
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Замовляли кутовий диван у велюрі. Від ескізу до готового виробу — 18 днів. Якість шва ідеальна, наповнювач пружний. Дизайнер сама запропонувала варіант кольору, якого я б ніколи не обрала — і це тепер улюблений куток у вітальні.</p>
+      <div class="review-author">
+        <div class="review-avatar">ОМ</div>
+        <div>
+          <div class="review-name">Оксана М.</div>
+          <div class="review-meta">Кутовий диван · Велюр · Сихів</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Перетягували старий дідусів диван — хотіли зберегти пам'ять, але оновити вигляд. Хлопці зробили нові пружини, замінили поролон і перетягли в темно-синю рогожку. Вийшло краще, ніж новий купити!</p>
+      <div class="review-author">
+        <div class="review-avatar">ТК</div>
+        <div>
+          <div class="review-name">Тарас К.</div>
+          <div class="review-meta">Реставрація · Центр Львова</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Брали модульний диван для вітальні нестандартного планування. Замірювали тричі, щоб все ідеально стало. Монтажники прийшли вчасно, зібрали акуратно. Ціна менша ніж в магазині за нижчу якість — рекомендую!</p>
+      <div class="review-author">
+        <div class="review-avatar">АЛ</div>
+        <div>
+          <div class="review-name">Аліна Л.</div>
+          <div class="review-meta">Модульний диван · Рясне</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">Замовляли два крісла для домашнього офісу. Одне зшили ідеально, на другому трохи нерівний шов — але після дзвінка одразу приїхали та виправили без зайвих питань. Сервіс після продажу на рівні.</p>
+      <div class="review-author">
+        <div class="review-avatar">ВД</div>
+        <div>
+          <div class="review-name">Василь Д.</div>
+          <div class="review-meta">Крісла · Замша · Personal office</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Замовляли диван-ліжко для гостьової кімнати. Механізм трансформації чіткий, матеріал приємний на дотик. Вже рік — жодних скрипів. Дякую майстрам за увагу до деталей і терпіння з нашими питаннями!</p>
+      <div class="review-author">
+        <div class="review-avatar">НП</div>
+        <div>
+          <div class="review-name">Наталія П.</div>
+          <div class="review-meta">Диван-ліжко · Мікрофібра</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Давно хотіла диван з ящиком для зберігання і закругленими кутами — ніде не знаходила готового. Тут зробили саме те, що я намалювала на папері. Строки дотримали, навіть здали на 2 дні раніше. Однозначно рекомендую!</p>
+      <div class="review-author">
+        <div class="review-avatar">МС</div>
+        <div>
+          <div class="review-name">Марія С.</div>
+          <div class="review-meta">Диван з нішею · Кожзам</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Готові до втілення вашої ідеї?</h2>
+  <p>Залишіть заявку зараз і отримайте безкоштовну консультацію дизайнера та персональну знижку.</p>
+  <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#contact" class="btn-primary">Отримати персональну знижку</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-hero">
+    <div class="contact-hero-bg"></div>
+    <div class="contact-hero-content">
+      <span class="section-label">Зв'яжіться з нами</span>
+      <h2>Розкажіть про свій <em>проєкт</em></h2>
+      <p>Відповімо протягом 30 хвилин у робочий час. Консультація та виїзд — безкоштовно.</p>
+    </div>
+  </div>
+
+  <div class="contact-body">
+    <!-- LEFT: info -->
+    <div class="contact-panel">
+      <p class="contact-panel-title">Наші контакти</p>
+
+      <div class="cinfo-block">
+        <div class="cinfo-icon">📍</div>
+        <div class="cinfo-text">
+          <h4>Адреса шоуруму</h4>
+          <p>вул. Зелена 115, Львів<br><small style="color:var(--muted);font-size:0.78rem;">пн–сб 9:00–19:00, нд 10:00–16:00</small></p>
+        </div>
+      </div>
+
+      <div class="cinfo-block">
+        <div class="cinfo-icon">📞</div>
+        <div class="cinfo-text">
+          <h4>Телефон</h4>
+          <p><a href="tel:+380671234567">+38 (067) 123-45-67</a></p>
+          <p><a href="tel:+380321234567" style="color:var(--muted);font-size:0.85rem;">+38 (032) 123-45-67</a></p>
+        </div>
+      </div>
+
+      <div class="cinfo-block">
+        <div class="cinfo-icon">✉️</div>
+        <div class="cinfo-text">
+          <h4>Email</h4>
+          <p><a href="mailto:info@divanart.lviv.ua">info@divanart.lviv.ua</a></p>
+        </div>
+      </div>
+
+      <div class="cinfo-block">
+        <div class="cinfo-icon">⚡</div>
+        <div class="cinfo-text">
+          <h4>Час відповіді</h4>
+          <p>До 30 хвилин у робочий час</p>
+        </div>
+      </div>
+
+      <div class="social-row">
+        <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#" class="social-btn" title="Instagram">📸</a>
+        <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#" class="social-btn" title="Telegram">✈️</a>
+        <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#" class="social-btn" title="Viber">💬</a>
+        <a href="file:///Users/emojie_store/Downloads/sofa-landing_2.html#" class="social-btn" title="Facebook">👤</a>
+      </div>
+
+      <div class="contact-guarantee">
+        <p>🔒 <strong>Ваші дані в безпеці.</strong> Ми не передаємо контакти третім особам і не надсилаємо спам. Тільки відповідь по вашому запиту.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: form -->
+    <div class="contact-form-wrap">
+      <h3 class="form-title">Залишити заявку</h3>
+      <p class="form-subtitle">Оберіть послугу та заповніть форму — ми зателефонуємо самі</p>
+
+      <span class="chip-label">Що вас цікавить?</span>
+      <div class="service-chips">
+        <button class="chip active" onclick="toggleChip(this)">🛋️ Диван</button>
+        <button class="chip" onclick="toggleChip(this)">🪑 Крісло / пуф</button>
+        <button class="chip" onclick="toggleChip(this)">🔧 Перетяжка</button>
+        <button class="chip" onclick="toggleChip(this)">📐 Консультація</button>
+        <button class="chip" onclick="toggleChip(this)">🛏️ Ліжко</button>
+        <button class="chip" onclick="toggleChip(this)">🚚 Доставка</button>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ваше ім'я</label>
+          <input type="text" placeholder="Олена">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+380">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Зручний спосіб зв'язку</label>
+        <select>
+          <option>📞 Дзвінок</option>
+          <option>✈️ Telegram</option>
+          <option>💬 Viber</option>
+          <option>📧 Email</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Розкажіть про проєкт</label>
+        <textarea placeholder="Наприклад: хочу кутовий диван у велюрі, розмір ~250×180 см, для вітальні 20 м²..."></textarea>
+      </div>
+
+      <button class="form-submit">
+        <span>Надіслати заявку</span>
+        <span>→</span>
+      </button>
+      <p class="form-note">Натискаючи кнопку, ви погоджуєтесь з обробкою персональних даних. Ніякого спаму — тільки відповідь по вашому запиту.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Divan<span>Art</span></div>
+  <p>© 2024 DivanArt · Дивани на замовлення у Львові</p>
+  <p style="font-size:0.75rem;color:var(--muted);">Виготовляємо з 2012 року</p>
+</footer>
+
+<script>
+function toggleChip(el) {
+  el.classList.toggle('active');
+}
+
+(function() {
+  const discounts = [
+    { pct: '-15%', label: 'На перше замовлення', sub: 'Залиште заявку сьогодні', style: '' },
+    { pct: '-20%', label: 'Реставрація', sub: 'Тільки цього місяця', style: 'gold' },
+    { pct: '-10%', label: 'Безкоштовний виїзд', sub: 'Дизайнер + прорахунок', style: '' },
+    { pct: '-25%', label: 'Комплект меблів', sub: '2 і більше виробів', style: 'gold' },
+  ];
+
+  const animations = ['floatA', 'floatB', 'floatC'];
+  const durations  = [6, 7, 8, 9];
+  const positions  = [
+    { top: '18%', left: '2%' },
+    { top: '55%', right: '2%' },
+    { top: '30%', right: '2%' },
+    { top: '70%', left: '2%' },
+  ];
+
+  const container = document.getElementById('floatingDiscounts');
+  const dismissed = new Set();
+
+  function createBox(i) {
+    if (dismissed.has(i)) return;
+    const d = discounts[i];
+    const pos = positions[i];
+    const anim = animations[i % animations.length];
+    const dur  = durations[i % durations.length];
+
+    const box = document.createElement('div');
+    box.className = 'discount-box' + (d.style ? ' ' + d.style : '');
+    box.style.cssText = Object.entries(pos).map(([k,v]) => `${k}:${v}`).join(';');
+    box.style.animation = `popIn 0.6s cubic-bezier(.34,1.56,.64,1) ${i*0.4}s both, ${anim} ${dur}s ease-in-out ${i*0.4 + 0.6}s infinite`;
+
+    box.innerHTML = `
+      <span class="d-close" title="закрити">✕</span>
+      <div class="d-pct">${d.pct}</div>
+      <div class="d-label">${d.label}</div>
+      <div class="d-sub">${d.sub}</div>
+    `;
+
+    box.querySelector('.d-close').addEventListener('click', e => {
+      e.stopPropagation();
+      dismissed.add(i);
+      box.style.transition = 'opacity 0.3s, transform 0.3s';
+      box.style.opacity = '0';
+      box.style.transform = 'scale(0.7)';
+      setTimeout(() => box.remove(), 320);
+    });
+
+    box.addEventListener('click', () => {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    container.appendChild(box);
+  }
+
+  // Show boxes with stagger
+  discounts.forEach((_, i) => {
+    setTimeout(() => createBox(i), 800 + i * 400);
+  });
+})();
+</script>
+
+
+</body></html>
